@@ -423,8 +423,9 @@ final class CsvSource
             }
         }
 
-        // The last record, when the file does not end with a line break.
-        if ($complete && ($any || $inQuotes || $pendingQuote)) {
+        // The last record, when the file does not end with a line break. $any is set by every
+        // byte of a record, quotes included, so it also covers a file cut off inside quotes.
+        if ($complete && $any) {
             if (++$count > XlsxSheets::MAX_COLUMNS) {
                 throw UnreadableSpreadsheet::because('too_large_sheet');
             }

@@ -96,3 +96,13 @@ it('skips blank lines and finds the header below a title line', function () {
     expect($result['headers'])->toBe(['SKU', 'Name', 'Price'])
         ->and(array_keys($result['rows']))->toBe([4, 6]);
 });
+
+it('keeps the last record when the file ends without a line break', function (string $bytes, array $expected) {
+    expect(csvRows($bytes)['rows'])->toBe($expected);
+})->with([
+    'plain last field' => ["SKU,Name\n001,Cup", [2 => ['SKU' => '001', 'Name' => 'Cup']]],
+    'last field closed by a quote' => ["SKU,Name\n001,\"Cup, large\"", [2 => ['SKU' => '001', 'Name' => 'Cup, large']]],
+    'last field closed by a doubled quote' => ["SKU,Name\n001,\"Cup \"\"XL\"\"\"", [2 => ['SKU' => '001', 'Name' => 'Cup "XL"']]],
+    'last field left open inside quotes' => ["SKU,Name\n001,\"Cup", [2 => ['SKU' => '001', 'Name' => 'Cup']]],
+    'last field is an empty quoted pair' => ["SKU,Name\n001,\"\"", [2 => ['SKU' => '001', 'Name' => '']]],
+]);
