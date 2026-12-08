@@ -190,7 +190,10 @@ it('keeps Filament\'s validation, failed rows and their download', function () {
 
     expect($response->streamedContent())->toContain('sku,name,price,error')->toContain('3,Mug,-1');
 
-    // Only the user who ran the import may download its failed rows.
+    // Only the user who ran the import may download its failed rows. The other user is a different
+    // person with a session of their own: Filament 5.12 runs Laravel's AuthenticateSession on the
+    // download, which signs out a session that holds another user's password hash (401).
+    $this->flushSession();
     $this->actingAs(User::query()->create(['name' => 'Other', 'email' => 'other@example.test', 'password' => 'x']));
     $this->get($url)->assertForbidden();
 });
