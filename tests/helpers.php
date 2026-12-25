@@ -35,7 +35,7 @@ function tempFileWith(string $bytes, string $suffix = '.csv'): string
 }
 
 /**
- * Livewire's own test helper (the Pest plugin needs PHP 8.3 with Livewire 4; this runs on 8.2 too).
+ * Livewire's own test helper (used directly, so the tests do not need the Pest Livewire plugin).
  *
  * @param  array<string, mixed>  $params
  */

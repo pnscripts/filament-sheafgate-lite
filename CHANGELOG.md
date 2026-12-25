@@ -2,6 +2,14 @@
 
 All notable changes to Sheafgate Lite are listed here. The project follows [Semantic Versioning](https://semver.org/).
 
+## 1.0.2 - 2026-12-25
+
+### Security
+
+- The minimum is now PHP 8.3 and `openspout/openspout` 4.33.1 or newer. Older OpenSpout releases, all that PHP 8.2 can install, have a high severity advisory ([GHSA-84qc-g7hh-cwgg](https://github.com/openspout/openspout/security/advisories/GHSA-84qc-g7hh-cwgg): a crafted XLSX or ODS file can exhaust memory). Composer blocks them, so this package could no longer be installed on PHP 8.2.
+- CI runs on PHP 8.3 with Laravel 12 and on PHP 8.4 with Laravel 13.
+- On PHP 8.2, move to PHP 8.3 or newer, then run `composer update pnscripts/sheafgate-lite openspout/openspout`.
+
 ## 1.0.1 - 2026-11-08
 
 - Works with Filament 5.11: Filament now passes the open CSV file to `getCsvEncoding()`, and the old override without that parameter stopped PHP with a fatal error as soon as the class loaded. A `csvEncoding()` closure can now take the file as `$resource`.

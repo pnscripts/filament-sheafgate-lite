@@ -115,7 +115,7 @@ final class ReaderProcess
             return PHP_BINARY;
         }
 
-        // The same PHP version first (php8.2 next to php-fpm8.2), then the default `php`.
+        // The same PHP version first (php8.3 next to php-fpm8.3), then the default `php`.
         foreach ([PHP_BINDIR . '/php' . PHP_MAJOR_VERSION . '.' . PHP_MINOR_VERSION, PHP_BINDIR . '/php', '/usr/local/bin/php', '/usr/bin/php'] as $candidate) {
             if (is_file($candidate) && is_executable($candidate)) {
                 return $candidate;

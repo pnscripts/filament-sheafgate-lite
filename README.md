@@ -41,7 +41,7 @@ Other packages also read XLSX into Filament's importer; Sheafgate Lite is the on
 Installing from the release archive instead of Packagist: unzip it to `packages/filament-sheafgate-lite`, then
 
 ```bash
-composer config repositories.sheafgate-lite '{"type": "path", "url": "packages/filament-sheafgate-lite", "options": {"versions": {"pnscripts/sheafgate-lite": "1.0.1"}}}'
+composer config repositories.sheafgate-lite '{"type": "path", "url": "packages/filament-sheafgate-lite", "options": {"versions": {"pnscripts/sheafgate-lite": "1.0.2"}}}'
 composer require pnscripts/sheafgate-lite:^1.0
 ```
 
@@ -68,7 +68,7 @@ If you have not used Filament's importer yet, follow Filament's [import action g
 
 ## Requirements
 
-- PHP 8.2 or newer
+- PHP 8.3 or newer (the last OpenSpout release for PHP 8.2 has a security advisory, [GHSA-84qc-g7hh-cwgg](https://github.com/openspout/openspout/security/advisories/GHSA-84qc-g7hh-cwgg), and the fixed 4.33.1 needs PHP 8.3)
 - Laravel 12 or 13
 - Filament 5.8 or newer
 - For XLSX and ODS: PHP may start a process (`proc_open` enabled) and a PHP command-line binary is available (found next to the running PHP; set `SHEAFGATE_PHP_BINARY` or `reader.php_binary` in `config/sheafgate-lite.php` under PHP-FPM if it is elsewhere). Without them XLSX and ODS uploads are refused with a clear message and CSV files still work. The `posix` extension (standard on Linux) lets the reader cap its own memory.
@@ -165,7 +165,7 @@ Uploads on a cloud disk are copied to a temporary local file once per request an
 composer install
 composer test      # Pest, 203 tests
 composer analyse   # PHPStan (Larastan) at the max level
-tools/matrix.sh php8.2 "~5.8.0" "^12.0" f58-l12   # the suite on another PHP/Filament/Laravel pair
+tools/matrix.sh php8.3 "~5.8.0" "^12.0" f58-l12   # the suite on another PHP/Filament/Laravel pair
 ```
 
 ## Licence

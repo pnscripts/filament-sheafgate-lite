@@ -6,7 +6,8 @@ name: CI
 # a method this package overrides is caught here, not by the people using it.
 on:
   push:
-    branches: [main]
+    # Release branches too, so a release is checked before it reaches main.
+    branches: [main, 'release/**']
   pull_request:
   schedule:
     # Weekly, so a new Filament or Laravel release is tried even when nothing
@@ -22,15 +23,19 @@ concurrency:
 
 jobs:
   tests:
-    name: PHP ${{ matrix.php }}
+    name: PHP ${{ matrix.php }}, Laravel ${{ matrix.laravel }}
     runs-on: ubuntu-latest
     # A hung step (network, installer) stops here, not after GitHub's 6 hours.
     timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
-        # 8.2 resolves Laravel 12, 8.4 Laravel 13.
-        php: ['8.2', '8.4']
+        # One run for each supported Laravel: the older one on the lowest PHP.
+        include:
+          - php: '8.3'
+            laravel: '12'
+          - php: '8.4'
+            laravel: '13'
     steps:
       # Actions are pinned to commit hashes, so a moved tag cannot change what runs here.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -43,6 +48,8 @@ jobs:
           extensions: zip, intl, pdo_sqlite
           coverage: none
           tools: composer:v2
+      - name: Select Laravel
+        run: composer require --no-update --no-interaction "illuminate/support:^${{ matrix.laravel }}.0"
       - name: Install dependencies
         run: composer update --no-interaction --no-progress --prefer-dist
       - name: Composer audit
