@@ -73,14 +73,16 @@ If you have not used Filament's importer yet, follow Filament's [import action g
 - Filament 5.8 or newer
 - For XLSX and ODS: PHP may start a process (`proc_open` enabled) and a PHP command-line binary is available (found next to the running PHP; set `SHEAFGATE_PHP_BINARY` or `reader.php_binary` in `config/sheafgate-lite.php` under PHP-FPM if it is elsewhere). Without them XLSX and ODS uploads are refused with a clear message and CSV files still work. The `posix` extension (standard on Linux) lets the reader cap its own memory.
 
-Tested with the full test suite (203 tests) on:
+Tested with the full test suite (210 tests) on:
 
 | PHP | Laravel | Filament | Livewire | OpenSpout |
 |---|---|---|---|---|
-| 8.4.27 | 13.40.0 | 5.11.1 | 4.4.8 | 4.32.0 |
-| 8.2.35 | 12.71.0 | 5.8.4 | 4.4.8 | 4.28.5 |
+| 8.4.27 | 13.49.0 | 5.12.7 | 4.4.13 | 4.33.1 |
+| 8.3.36 | 12.78.0 | 5.8.4 | 4.4.13 | 4.33.1 |
 
-The release archive was installed in fresh Laravel apps (Laravel 13 with Filament 5.11 on PHP 8.4, and Laravel 12 with Filament 5.8 on PHP 8.2) and the flow above passed in headless Chrome. The screenshots come from that app.
+Filament releases before 5.12.1 have security advisories of their own and Composer 2.9 refuses them by default, so a new install gets 5.12.1 or newer. The older Filament row only shows that the suite still passes there.
+
+The release archive was installed in fresh Laravel apps (Laravel 13 with Filament 5.12 on PHP 8.4, and Laravel 12 with Filament 5.12 on PHP 8.3) and the flow above passed in headless Chrome. The screenshots come from an earlier install of the same kind.
 
 ## Usage
 
@@ -163,7 +165,7 @@ Uploads on a cloud disk are copied to a temporary local file once per request an
 
 ```bash
 composer install
-composer test      # Pest, 203 tests
+composer test      # Pest, 210 tests
 composer analyse   # PHPStan (Larastan) at the max level
 tools/matrix.sh php8.3 "~5.8.0" "^12.0" f58-l12   # the suite on another PHP/Filament/Laravel pair
 ```
