@@ -146,7 +146,7 @@ XLSX and ODS files are read by two small streaming readers in this package (`src
 
 Lite imports what Filament's importer accepts. It has no review before saving, no fixing of rows, no matching by a chosen key column, no lookups with suggestions, no saved mappings, no XLSX template and no import history. Those are the parts of **Sheafgate Pro**.
 
-**Pro — Coming soon:** the full edition, https://pnscripts.com/marketplace/filament-sheafgate.
+**Pro, coming soon:** the full edition, https://pnscripts.com/marketplace/filament-sheafgate.
 
 Also not included: old `.xls` files, password-protected workbooks, and locale-aware numbers (a decimal comma such as `12,50` reaches Filament as written).
 
