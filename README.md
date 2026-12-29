@@ -77,12 +77,12 @@ Tested with the full test suite (210 tests) on:
 
 | PHP | Laravel | Filament | Livewire | OpenSpout |
 |---|---|---|---|---|
-| 8.4.27 | 13.49.0 | 5.12.7 | 4.4.13 | 4.33.1 |
-| 8.3.36 | 12.78.0 | 5.8.4 | 4.4.13 | 4.33.1 |
+| 8.4.29 | 13.50.0 | 5.12.7 | 4.4.14 | 4.33.2 |
+| 8.3.38 | 12.78.0 | 5.12.7 | 4.4.14 | 4.33.2 |
 
-Filament releases before 5.12.1 have security advisories of their own and Composer 2.9 refuses them by default, so a new install gets 5.12.1 or newer. The older Filament row only shows that the suite still passes there.
+Filament releases before 5.12.1 have security advisories of their own and Composer 2.9 refuses them by default, so a new install gets 5.12.1 or newer.
 
-The release archive was installed in fresh Laravel apps (Laravel 13 with Filament 5.12 on PHP 8.4, and Laravel 12 with Filament 5.12 on PHP 8.3) and the flow above passed in headless Chrome. The screenshots come from an earlier install of the same kind.
+The 1.0.2 release archive was installed in fresh Laravel apps (Laravel 13 with Filament 5.12 on PHP 8.4, and Laravel 12 with Filament 5.12 on PHP 8.3) and the flow above passed in headless Chrome. The screenshots come from an earlier install of the same kind.
 
 ## Usage
 
