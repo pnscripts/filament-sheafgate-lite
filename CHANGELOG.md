@@ -2,11 +2,12 @@
 
 All notable changes to Sheafgate Lite are listed here. The project follows [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## 1.0.3 - 2026-12-30
 
 ### Security
 
 - `livewire/livewire` 4.3.2 to 4.4.13 can no longer be installed together with this package (remote code execution through paginated components, [GHSA-cj62-77f8-5j8p](https://github.com/advisories/GHSA-cj62-77f8-5j8p)). On an existing install run `composer update livewire/livewire`.
+- The minimum is now `openspout/openspout` 4.33.2: 4.33.1 has two advisories ([GHSA-7g7f-p94m-g5hm](https://github.com/openspout/openspout/security/advisories/GHSA-7g7f-p94m-g5hm), [GHSA-pq3h-25qj-3r5g](https://github.com/openspout/openspout/security/advisories/GHSA-pq3h-25qj-3r5g): a crafted file can exhaust memory). Run `composer update openspout/openspout`.
 
 ## 1.0.2 - 2026-12-25
 

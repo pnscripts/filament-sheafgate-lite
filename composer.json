@@ -40,7 +40,7 @@
         "php": "^8.3",
         "filament/filament": "^5.8",
         "illuminate/support": "^12.0|^13.0",
-        "openspout/openspout": "^4.33.1"
+        "openspout/openspout": "^4.33.2"
     },
     "conflict": {
         "livewire/livewire": ">=4.3.2 <4.4.14"
