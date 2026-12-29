@@ -2,6 +2,12 @@
 
 All notable changes to Sheafgate Lite are listed here. The project follows [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Security
+
+- `livewire/livewire` 4.3.2 to 4.4.13 can no longer be installed together with this package (remote code execution through paginated components, [GHSA-cj62-77f8-5j8p](https://github.com/advisories/GHSA-cj62-77f8-5j8p)). On an existing install run `composer update livewire/livewire`.
+
 ## 1.0.2 - 2026-12-25
 
 ### Security
