@@ -77,8 +77,8 @@ Tested with the full test suite (210 tests) on:
 
 | PHP | Laravel | Filament | Livewire | OpenSpout |
 |---|---|---|---|---|
-| 8.4.29 | 13.50.0 | 5.12.7 | 4.4.14 | 4.33.2 |
-| 8.3.38 | 12.78.0 | 5.12.7 | 4.4.14 | 4.33.2 |
+| 8.4.29 | 13.50.0 | 5.12.7 | 4.4.14 | 4.33.3 |
+| 8.3.38 | 12.78.0 | 5.12.7 | 4.4.14 | 4.33.3 |
 
 Filament releases before 5.12.1 have security advisories of their own and Composer 2.9 refuses them by default, so a new install gets 5.12.1 or newer.
 
