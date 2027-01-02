@@ -2,10 +2,11 @@
 
 All notable changes to Sheafgate Lite are listed here. The project follows [Semantic Versioning](https://semver.org/).
 
-## 1.0.4 - 2027-01-01
+## 1.0.4 - 2027-01-02
 
 ### Security
 
+- The import accepts only files uploaded in that import. Update Filament to 5.12.5 or newer as well.
 - The minimum is now `openspout/openspout` 4.33.3: 4.33.2 has an advisory ([GHSA-2fvc-2hc6-3v92](https://github.com/openspout/openspout/security/advisories/GHSA-2fvc-2hc6-3v92): a crafted XLSX file keeps the reader busy). Sheafgate Lite reads files with its own readers, so its imports were not exposed; other code in your app that reads XLSX files with OpenSpout may be. Run `composer update openspout/openspout`.
 
 ## 1.0.3 - 2026-12-30

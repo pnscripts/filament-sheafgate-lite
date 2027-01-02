@@ -4,6 +4,7 @@ use Filament\Actions\Imports\Models\FailedImportRow;
 use Filament\Forms\Components\Select;
 use Filament\Actions\Imports\Models\Import;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\URL;
 use PNScripts\SheafgateLite\ImportAction;
 use PNScripts\SheafgateLite\Tests\Fixtures\Models\Category;
@@ -324,3 +325,23 @@ it('stops reading at the row limit with a clear message', function () {
 
     expect(Product::query()->count())->toBe(0);
 });
+
+it('accepts only files uploaded in that import', function (string $path) {
+    $disk = Storage::fake(config('filament.default_filesystem_disk'));
+    $disk->put($path, 'private');
+    $disk->buildTemporaryUrlsUsing(fn (string $path): string => 'https://files.example.test/' . $path);
+
+    $component = livewire(ListProducts::class)
+        ->mountAction('import')
+        ->setActionData(['file' => ['typed' => $path]]);
+
+    $schema = $component->instance()->{$component->instance()->getMountedActionSchemaName()};
+    $files = $schema->getFlatFields(withHidden: true)['file']->getUploadedFiles();
+
+    expect(json_encode($files))->not->toContain('files.example.test')
+        ->and(array_filter($files ?? []))->toBe([]);
+
+    $component->callMountedAction()->assertHasActionErrors(['file']);
+
+    expect(Import::query()->count())->toBe(0);
+})->with(['invoices/2027-001.pdf', 'customers.csv']);

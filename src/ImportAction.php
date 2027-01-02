@@ -325,6 +325,9 @@ class ImportAction extends FilamentImportAction
             })
             ->storeFiles(false)
             ->visibility('private')
+            // Only files uploaded in this import.
+            ->preventFilePathTampering()
+            ->getUploadedFileUsing(static fn (): ?array => null)
             ->required()
             ->hiddenLabel();
     }
