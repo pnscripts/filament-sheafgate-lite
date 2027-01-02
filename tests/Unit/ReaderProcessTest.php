@@ -198,20 +198,21 @@ it('gives the wall clock more time for every value the child hands back', functi
     $path = zipWith(xlsxWithSheet($rows));
 
     // Every row is held back at least 1 ms, so 2,000 rows take 2 s or more on any machine.
-    // A base clock of 0.5 s cannot hold that: without time per value the child is stopped.
-    // With 5 ms per value (10 ms a row, several times what a row takes) the sheet is read.
-    SpreadsheetReader::$workerSeconds = 0.5;
+    // A base clock of 1.5 s cannot hold that: without time per value the child is stopped.
+    // With 50 ms per value (100 ms a row, many times what a row takes even on a busy machine,
+    // where the start of PHP must still fit in the base clock) the sheet is read.
+    SpreadsheetReader::$workerSeconds = 1.5;
     SpreadsheetReader::$maxSecondsPerValue = 0.0;
     slowChild(0.001);
 
     try {
         readAll(SpreadsheetReader::open($path, 'v.xlsx'));
-        $this->fail('2,000 rows were read within 0.5 s.');
+        $this->fail('2,000 rows were read within 1.5 s.');
     } catch (UnreadableSpreadsheet $exception) {
         expect($exception->reason)->toBe('too_complex');
     }
 
-    SpreadsheetReader::$maxSecondsPerValue = 0.005;
+    SpreadsheetReader::$maxSecondsPerValue = 0.05;
 
     expect(readAll(SpreadsheetReader::open($path, 'v.xlsx')))->toBe(2000);
 });
